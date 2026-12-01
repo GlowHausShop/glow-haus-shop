@@ -280,12 +280,21 @@
     /* Photo and patch fused into one unit: no gap between them, the
        shared edge loses its border and rounding, and one gold frame
        runs around the outside of both. */
-    .outfit-main{ display:grid; grid-template-columns:minmax(0,520px) minmax(0,400px); gap:0; align-items:stretch; justify-content:center; }
+    .outfit-main{ display:grid; grid-template-columns:minmax(0,500px) minmax(0,430px); gap:0; align-items:stretch; justify-content:center; }
     .outfit-main .carousel{ margin:0; width:100%; border-radius:14px 0 0 14px; border-right:none; }
-    .patch{ margin-top:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:34px 30px; border-radius:0 14px 14px 0; border-left:none; border-color:var(--gold-bright); }
+    .patch{ margin-top:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 26px; border-radius:0 14px 14px 0; border-left:none; border-color:var(--gold-bright); }
   }
   .outfit-head{ text-align:center; margin-bottom:16px; }
   .patch .outfit-head{ margin-bottom:0; }
+  /* The five shoppable pieces live inside the patch, under the title:
+     compact rows so role, name, price and Shop button all fit the
+     narrower patch column beside the photo. */
+  .patch > .items{ position:relative; width:100%; margin-top:18px; gap:8px; text-align:left; }
+  .patch .items li{ flex-wrap:wrap; row-gap:6px; padding:10px 12px; }
+  .patch .items .what{ flex:1 1 100%; }
+  .patch .items .name{ font-size:.88rem; }
+  .patch .items .p{ font-size:.92rem; }
+  .patch .items .mini-btn{ margin-left:auto; padding:6px 14px; min-height:36px; font-size:.84rem; }
   .outfit .style{ color:var(--gold); font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; font-weight:600; }
   .outfit h3{
     font-family:"Cormorant Garamond",Georgia,serif; font-weight:600;
@@ -358,7 +367,6 @@
     .shopnav a{ flex:1 1 auto; justify-content:center; }
     .outfit{ padding:16px; }
     .carousel{ max-width:100%; }
-    .items .p{ display:none; }
   }
 </style>
 </head>
@@ -395,7 +403,7 @@
     <div class="sec-head">
       <span class="script" aria-hidden="true">shop the look</span>
       <h2>Shop the outfits</h2>
-      <p>Every outfit from my pins lives here in its own spot — open the shop from a pin and you land right on that outfit. Tap through its photos, then shop each piece below.</p>
+      <p>Every outfit from my pins lives here in its own spot — open the shop from a pin and you land right on that outfit. Tap through its photos, then shop each piece right beside them.</p>
     </div>
     <div class="brush-rule" aria-hidden="true"></div>
 
@@ -428,15 +436,15 @@
           <span class="ideas">Outfit Ideas</span>
           <div class="vibe-pills"><span>Velvet</span><span>Wrap Maxi</span><span>Festive</span></div>
         </div>
-      </div>
-      </div>
       <ul class="items">
-        <li><span class="what"><span class="role">Dress<span class="hero-tag">Hero piece</span></span><span class="name">BerryGo Women's Velvet Wrap Dress, V-Neck, Short Sleeve, Self-Tie Waist, High Slit, Maxi, Emerald Green</span></span><span class="p">$50.99</span><a class="mini-btn" href="https://www.amazon.com/dp/B096ZR31FT?tag=glowhaus0c-20" target="_blank" rel="sponsored nofollow noopener">Shop →</a></li>
+        <li><span class="what"><span class="role">Dress</span><span class="name">BerryGo Women's Velvet Wrap Dress, V-Neck, Short Sleeve, Self-Tie Waist, High Slit, Maxi, Emerald Green</span></span><span class="p">$50.99</span><a class="mini-btn" href="https://www.amazon.com/dp/B096ZR31FT?tag=glowhaus0c-20" target="_blank" rel="sponsored nofollow noopener">Shop →</a></li>
         <li><span class="what"><span class="role">Heels</span><span class="name">Ankis Women's Closed Toe Block Heel Pumps, 3-Inch Block Heel, Black</span></span><span class="p">$35.00</span><a class="mini-btn" href="https://www.amazon.com/dp/B0BRR4FC5Z?tag=glowhaus0c-20" target="_blank" rel="sponsored nofollow noopener">Shop →</a></li>
         <li><span class="what"><span class="role">Clutch</span><span class="name">DTGN Rhinestone Evening Clutch, Rectangular, 47-Inch Chain Strap, Gold</span></span><span class="p">$26.49</span><a class="mini-btn" href="https://www.amazon.com/dp/B0DS662XWH?tag=glowhaus0c-20" target="_blank" rel="sponsored nofollow noopener">Shop →</a></li>
         <li><span class="what"><span class="role">Earrings</span><span class="name">PAVOI Diamond Drop Earrings (Dazzle Drop), Cable Chain with CZ Stations, Yellow Gold</span></span><span class="p">$13.95</span><a class="mini-btn" href="https://www.amazon.com/dp/B0B2Q6PZLN?tag=glowhaus0c-20" target="_blank" rel="sponsored nofollow noopener">Shop →</a></li>
         <li><span class="what"><span class="role">Bracelet</span><span class="name">PAVOI 14K Gold Plated 3mm Cubic Zirconia Classic Tennis Bracelet, Yellow Gold</span></span><span class="p">$17.95</span><a class="mini-btn" href="https://www.amazon.com/dp/B07TBN9JRJ?tag=glowhaus0c-20" target="_blank" rel="sponsored nofollow noopener">Shop →</a></li>
       </ul>
+      </div>
+      </div>
     </article>
   </section>
 

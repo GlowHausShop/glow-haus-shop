@@ -199,7 +199,13 @@
     margin:0; flex:0 0 100%; width:100%; height:100%;
     position:relative; overflow:hidden; background:var(--surface-2);
   }
-  .carousel figure img{ width:100%; height:100%; object-fit:cover; object-position:center top; }
+  /* The carousel frame is exactly the pin photos' own 2:3 ratio
+     (1280x1920) at every width, so each photo fills its frame edge to
+     edge. object-fit stays on contain, never cover, as the guarantee
+     that nothing is ever cropped: with the frame matched to the
+     photo there is no matting either, and if a future photo's ratio
+     differs slightly the whole photo still shows in full. */
+  .carousel figure img{ width:100%; height:100%; object-fit:contain; object-position:center; }
   .carousel-btn{
     position:absolute; top:50%; transform:translateY(-50%); z-index:3;
     width:42px; height:42px; border-radius:50%; border:1px solid var(--gold-bright);
@@ -277,12 +283,31 @@
     .patch-sprig.br{ bottom:10px; right:10px; }
   }
   @media (min-width:900px){
-    /* Photo and patch fused into one unit: no gap between them, the
-       shared edge loses its border and rounding, and one gold frame
-       runs around the outside of both. */
-    .outfit-main{ display:grid; grid-template-columns:minmax(0,500px) minmax(0,430px); gap:0; align-items:stretch; justify-content:center; }
-    .outfit-main .carousel{ margin:0; width:100%; border-radius:14px 0 0 14px; border-right:none; }
-    .patch{ margin-top:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 26px; border-radius:0 14px 14px 0; border-left:none; border-color:var(--gold-bright); }
+    /* Photo and patch fused into one framed unit: no gap between them,
+       and one gold frame runs around the outside of both. The carousel
+       is sized by the photos themselves — its height comes only from
+       its width through their 2:3 ratio, and it is never stretched to
+       match the patch's height — so on wide screens every pin fills
+       its frame edge to edge, with nothing cropped at the sides and
+       no empty matting above or below. The patch keeps its natural
+       height beside the photo and runs on over the unit's shared
+       cream ground when its five pieces need the extra room, so the
+       pair still reads as a single piece. */
+    .outfit-main{
+      display:grid; grid-template-columns:minmax(0,540px) minmax(0,430px);
+      gap:0; align-items:start; justify-content:center;
+      border:1px solid var(--gold-bright); border-radius:14px; overflow:hidden;
+      background:
+        radial-gradient(ellipse 60% 45% at 12% 8%, rgba(198,161,91,.14), transparent 70%),
+        radial-gradient(ellipse 55% 42% at 90% 88%, rgba(198,161,91,.12), transparent 70%),
+        linear-gradient(165deg, #FDFBF5 0%, var(--surface-2) 55%, var(--pine-deep) 100%);
+    }
+    .outfit-main .carousel{ margin:0; width:100%; border:none; border-radius:0; }
+    .patch{ margin-top:0; display:flex; flex-direction:column; align-items:center; padding:28px 26px; border:none; border-radius:0; background:transparent; }
+  }
+  @media (min-width:900px) and (prefers-color-scheme: dark){
+    .outfit-main{ background:linear-gradient(165deg, var(--surface-2) 0%, var(--pine-deep) 100%); }
+    .patch{ background:transparent; }
   }
   .outfit-head{ text-align:center; margin-bottom:16px; }
   .patch .outfit-head{ margin-bottom:0; }
